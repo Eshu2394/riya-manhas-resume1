@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riya Manhas — Creative Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0B0907;
+  --bg2: #110E0B;
+  --bg3: #181310;
+  --surface: #1C1713;
+  --border: #2A2218;
+  --border2: #352B20;
+  --orange: #E05A1A;
+  --orange-dim: #7A2E08;
+  --cream: #F2EBE0;
+  --cream2: #C8BFB0;
+  --cream3: #7A7268;
+  --cream4: #3D3730;
+  --green: #3EBD74;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--orange);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+  mix-blend-mode: normal;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(224,90,26,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+}
+.cursor-glow {
+  position: fixed;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(224,90,26,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  transition: all 0.08s linear;
+}
+body:hover .cursor { opacity: 1; }
+
+a, button, .clickable, .tab-btn, .exp-card, .stat-cell, .sk { cursor: none; }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* SCANLINES */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* LAYOUT */
+.page-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 0 60px;
+}
+
+/* TOP BAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.tb-brand {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--orange);
+  letter-spacing: -0.3px;
+}
+.tb-nav { display: flex; gap: 6px; }
+.tab-btn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream4);
+  background: none;
+  border: 1px solid transparent;
+  padding: 6px 14px;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--cream2); border-color: var(--border2); }
+.tab-btn.active { color: var(--orange); border-color: var(--orange-dim); background: rgba(224,90,26,0.06); }
+.status-badge {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(62,189,116,0.08);
+  border: 1px solid rgba(62,189,116,0.2);
+  padding: 6px 14px;
+}
+.status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.status-txt { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--green); }
+
+/* HERO */
+.hero {
+  padding: 48px 32px 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: start; }
+.eyebrow {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+  animation: fadeUp 0.6s ease both;
+}
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--orange); }
+
+.big-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(72px, 12vw, 108px);
+  line-height: 0.82;
+  letter-spacing: -5px;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+.n-solid { color: var(--cream); }
+.n-outline {
+  -webkit-text-stroke: 1.5px var(--cream);
+  color: transparent;
+  transition: -webkit-text-stroke-color 0.3s;
+}
+.n-orange { color: var(--orange); }
+.n-outline-orange {
+  -webkit-text-stroke: 1.5px var(--orange);
+  color: transparent;
+}
+.big-name:hover .n-outline { -webkit-text-stroke-color: var(--orange); }
+
+.hero-hint {
+  font-size: 9px; color: var(--cream4); letter-spacing: 2px;
+  margin-top: 10px;
+  animation: fadeUp 0.7s ease 0.15s both;
+  transition: color 0.3s;
+}
+.big-name:hover ~ .hero-hint { color: var(--orange); }
+
+.hero-right {
+  display: flex; flex-direction: column; gap: 10px;
+  padding-top: 6px;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+.cc-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.cc-row:last-child { border-bottom: none; }
+.cc-k { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream4); }
+.cc-v { font-size: 10px; color: var(--cream2); font-weight: 500; }
+.avail-tag {
+  background: var(--orange);
+  color: var(--bg);
+  font-size: 8px; font-weight: 500;
+  letter-spacing: 3px; text-transform: uppercase;
+  padding: 9px 14px; text-align: center;
+}
+
+.tagline-row {
+  padding: 24px 0 0;
+  animation: fadeUp 0.7s ease 0.25s both;
+}
+.tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--cream3);
+  line-height: 1.45;
+  max-width: 520px;
+}
+.tagline strong { color: var(--cream); font-style: normal; font-weight: 900; }
+
+/* STATS */
+.stats-strip {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  margin-top: 36px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  animation: fadeUp 0.7s ease 0.35s both;
+}
+.stat-cell {
+  padding: 22px 20px;
+  border-right: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  cursor: default;
+  transition: background 0.25s;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--orange);
+  transition: width 0.35s ease;
+}
+.stat-cell:hover { background: var(--bg2); }
+.stat-cell:hover::after { width: 100%; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 50px; font-weight: 900;
+  line-height: 1; letter-spacing: -2px;
+  color: var(--cream);
+  transition: color 0.2s;
+}
+.stat-cell:hover .stat-num { color: var(--orange); }
+.stat-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--cream4); margin-top: 5px; }
+.stat-sub { font-size: 9px; color: var(--cream4); margin-top: 2px; }
+.stat-reveal {
+  font-size: 10px; color: var(--orange);
+  line-height: 1.6; margin-top: 8px;
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s;
+  opacity: 0;
+}
+.stat-cell:hover .stat-reveal { max-height: 60px; opacity: 1; }
+
+/* SECTION PANELS */
+.panels { padding: 0 32px 32px; }
+.panel { display: none; animation: fadeUp 0.4s ease both; }
+.panel.show { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+
+.sec-label {
+  font-size: 8px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--cream4); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 32px;
+}
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.sec-label span { color: var(--orange); }
+
+/* EXP CARDS */
+.exp-cards { display: flex; flex-direction: column; gap: 8px; }
+.exp-card {
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+.exp-card:hover { border-color: var(--border2); }
+.exp-card.open { border-color: var(--orange-dim); }
+.exp-head {
+  padding: 16px 18px;
+  display: grid; grid-template-columns: 28px 1fr auto;
+  gap: 12px; align-items: center;
+  cursor: default; user-select: none;
+  background: var(--bg2);
+  transition: background 0.2s;
+}
+.exp-card:hover .exp-head { background: var(--surface); }
+.exp-card.open .exp-head { background: var(--surface); }
+.exp-idx { font-size: 9px; color: var(--cream4); letter-spacing: 2px; }
+.exp-co {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 700;
+  color: var(--cream); letter-spacing: -0.5px;
+  line-height: 1; transition: color 0.2s;
+}
+.exp-card:hover .exp-co, .exp-card.open .exp-co { color: var(--orange); }
+.exp-role { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream4); margin-top: 3px; }
+.exp-right { display: flex; align-items: center; gap: 10px; }
+.exp-date { font-size: 8px; color: var(--cream4); letter-spacing: 1px; background: var(--bg3); padding: 4px 10px; white-space: nowrap; }
+.exp-toggle {
+  font-size: 20px; color: var(--cream4);
+  transition: transform 0.3s, color 0.2s;
+  line-height: 1; font-weight: 300;
+  font-family: var(--font-mono);
+}
+.exp-card.open .exp-toggle { transform: rotate(45deg); color: var(--orange); }
+.exp-card:hover .exp-toggle { color: var(--cream2); }
+.exp-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: var(--bg);
+}
+.exp-card.open .exp-body { max-height: 400px; }
+.exp-inner { padding: 16px 18px 20px; border-top: 1px solid var(--border); }
+.ep {
+  font-size: 11px; color: var(--cream3); line-height: 1.8;
+  padding-left: 16px; position: relative; margin-bottom: 4px;
+}
+.ep::before { content: '→'; position: absolute; left: 0; color: var(--orange); font-size: 9px; top: 2px; }
+.ep strong { color: var(--cream2); font-weight: 500; }
+
+/* BRING TABLE */
+.bring-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+}
+.bh-title { font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--cream); font-weight: 300; }
+.bh-sub { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--cream4); }
+.bring-rows { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+.bring-row {
+  display: grid; grid-template-columns: 48px 1fr;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.bring-row:last-child { border-bottom: none; }
+.bring-row:hover { background: rgba(224,90,26,0.03); }
+.br-icon {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; border-right: 1px solid var(--border);
+  padding: 16px 0;
+}
+.br-content { padding: 14px 16px; }
+.br-k { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 5px; }
+.br-v { font-size: 11px; color: var(--cream3); line-height: 1.7; }
+.br-v em { color: var(--cream2); font-style: italic; }
+.br-v strong { color: var(--cream); font-weight: 500; }
+.bring-quote {
+  margin-top: 8px;
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 20px 24px;
+  font-family: var(--font-display); font-style: italic;
+  font-size: 16px; color: var(--cream2); line-height: 1.65;
+  text-align: center;
+}
+.bring-quote span { color: var(--orange); font-style: normal; font-weight: 700; }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.sk-group-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--cream4); margin-bottom: 10px; }
+.sk-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.sk {
+  font-size: 8px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  color: var(--cream4);
+  background: transparent;
+  transition: all 0.2s;
+  cursor: default;
+}
+.sk:hover { border-color: var(--orange); color: var(--orange); }
+.sk.lit { border-color: var(--orange-dim); color: var(--orange); background: rgba(224,90,26,0.05); }
+.sk.filled { background: var(--cream); color: var(--bg); border-color: var(--cream); }
+.sk.filled:hover { background: var(--orange); border-color: var(--orange); color: var(--bg); }
+.sk-note { font-size: 9px; color: var(--orange); font-style: italic; margin-top: 8px; font-family: var(--font-display); opacity: 0; transition: opacity 0.3s; }
+.sk-section:hover .sk-note { opacity: 1; }
+
+.edu-block {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 20px; display: grid; grid-template-columns: 1fr auto;
+  gap: 16px; align-items: center;
+  transition: border-color 0.2s;
+}
+.edu-block:hover { border-color: var(--border2); }
+.edu-deg { font-family: var(--font-display); font-size: 30px; font-weight: 900; color: var(--cream); letter-spacing: -1px; }
+.edu-sub { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream4); margin-top: 5px; line-height: 2; }
+.edu-note { font-family: var(--font-display); font-style: italic; font-size: 11px; color: var(--orange); text-align: right; line-height: 1.6; }
+.psych-card {
+  margin-top: 10px; background: var(--bg2);
+  border: 1px solid var(--border); padding: 16px;
+}
+.pc-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--cream4); margin-bottom: 7px; }
+.pc-body { font-size: 11px; color: var(--cream3); line-height: 1.7; }
+.pc-body em { color: var(--cream); }
+
+/* FOOTER */
+.footer {
+  margin: 48px 32px 0;
+  padding: 16px 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ft-left { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--cream4); }
+.ft-cta {
+  background: var(--orange); color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 3px; text-transform: uppercase;
+  border: none; padding: 11px 22px;
+  cursor: default;
+  transition: opacity 0.2s;
+}
+.ft-cta:hover { opacity: 0.85; }
+
+/* LOADER */
+.loader {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+.loader.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-inner { text-align: center; }
+.loader-name {
+  font-family: var(--font-display);
+  font-weight: 900; font-style: italic;
+  font-size: 52px; color: var(--cream);
+  letter-spacing: -2px;
+  animation: pulse2 1s ease-in-out infinite;
+}
+@keyframes pulse2 { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+.loader-line { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--orange); margin-top: 10px; }
+.loader-bar { width: 200px; height: 1px; background: var(--border); margin: 16px auto 0; overflow: hidden; }
+.loader-fill { height: 1px; background: var(--orange); width: 0; animation: load 1.4s ease forwards; }
+@keyframes load { to { width: 100%; } }
+
+/* MOBILE */
+@media (max-width: 640px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-right { flex-direction: row; flex-wrap: wrap; }
+  .contact-card { flex: 1; min-width: 200px; }
+  .stats-strip { grid-template-columns: repeat(2,1fr); }
+  .topbar { padding: 12px 16px; }
+  .tb-nav { display: none; }
+  .big-name { font-size: clamp(56px, 16vw, 80px); letter-spacing: -3px; }
+  .hero, .panels { padding-left: 16px; padding-right: 16px; }
+  .footer { flex-direction: column; gap: 12px; text-align: center; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-name">Riya.</div>
+    <div class="loader-line">Loading resume</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+<div class="cursor-glow" id="glow"></div>
+
+<div class="page-wrap">
+
+  <!-- TOP BAR -->
+  <nav class="topbar">
+    <div class="tb-brand">Riya Manhas</div>
+    <div class="tb-nav">
+      <button class="tab-btn active" onclick="switchTab('exp',this)">Experience</button>
+      <button class="tab-btn" onclick="switchTab('bring',this)">What I Bring</button>
+      <button class="tab-btn" onclick="switchTab('skills',this)">Toolkit</button>
+    </div>
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      <div class="status-txt">Open to Work</div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Creative Strategist · AI-Native · Growth</div>
+        <div class="big-name" id="bigName">
+          <div><span class="n-outline">RI</span><span class="n-orange">YA</span></div>
+          <div><span class="n-solid">MAN</span><span class="n-outline-orange">HAS</span></div>
+        </div>
+        <div class="hero-hint">// hover the name</div>
+        <div class="tagline-row">
+          <p class="tagline">I don't just make content —<br><strong>I use AI to build creative systems that win at scale.</strong></p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="contact-card">
+          <div class="cc-row"><div class="cc-k">Email</div><div class="cc-v">eshu2394@gmail.com</div></div>
+          <div class="cc-row"><div class="cc-k">Phone</div><div class="cc-v">+91 78887 28796</div></div>
+          <div class="cc-row"><div class="cc-k">Location</div><div class="cc-v">Gurugram, India</div></div>
+        </div>
+        <div class="avail-tag">Available Immediately</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-cell">
+      <div class="stat-num" id="sn1">0</div>
+      <div class="stat-label">Ads Delivered</div>
+      <div class="stat-sub">Solo · 90 days</div>
+      <div class="stat-reveal">Built Zudo's entire creative pipeline from zero. Every asset: just me.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num" id="sn2">0</div>
+      <div class="stat-label">Winner Rate</div>
+      <div class="stat-sub">Industry avg 1–3%</div>
+      <div class="stat-reveal">Double the benchmark. Not luck — a repeatable system.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num" id="sn3">0</div>
+      <div class="stat-label">Winning Ads</div>
+      <div class="stat-sub">Out of 204 live</div>
+      <div class="stat-reveal">27 top-performing creatives. Flagged, analysed, scaled.</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num" id="sn4">0</div>
+      <div class="stat-label">Creators Built</div>
+      <div class="stat-sub">In 2 months</div>
+      <div class="stat-reveal">300+ vetted creators. A strategic network, not just a spreadsheet.</div>
+    </div>
+  </div>
+
+  <!-- PANELS -->
+  <div class="panels">
+
+    <!-- EXPERIENCE -->
+    <div class="panel show" id="panel-exp">
+      <div class="sec-label">Experience <span>// click each to expand</span></div>
+      <div class="exp-cards">
+
+        <div class="exp-card open" id="ec0">
+          <div class="exp-head" onclick="toggleExp(0)">
+            <div class="exp-idx">01</div>
+            <div>
+              <div class="exp-co">Airblack · Zudo App</div>
+              <div class="exp-role">Creative Strategist Intern · Growth Team</div>
+            </div>
+            <div class="exp-right">
+              <div class="exp-date">Feb – Apr 2026</div>
+              <div class="exp-toggle">+</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-inner">
+              <div class="ep">Sole creative strategist — <strong>built entire pipeline from zero</strong> in 90 days</div>
+              <div class="ep"><strong>450+ ads delivered</strong> · 204 live across paid + organic channels</div>
+              <div class="ep"><strong>27 winning creatives</strong> — 6% winner rate vs 1–3% industry benchmark</div>
+              <div class="ep">Architected UGC + AIGC briefs using AI — prompting, directing, and iterating content at a speed no traditional team could match</div>
+              <div class="ep">Wrote every hook and performance script with AI as co-pilot — combining psychological triggers with generative precision to maximise scroll-stop rate</div>
+              <div class="ep">Built creative SOPs and content frameworks that scaled the pipeline far beyond my tenure</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card" id="ec1">
+          <div class="exp-head" onclick="toggleExp(1)">
+            <div class="exp-idx">02</div>
+            <div>
+              <div class="exp-co">Astatine.ai</div>
+              <div class="exp-role">Influencer Marketing Intern</div>
+            </div>
+            <div class="exp-right">
+              <div class="exp-date">Oct – Dec 2025</div>
+              <div class="exp-toggle">+</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-inner">
+              <div class="ep">Ran campaigns for <strong>Vicco, FNP, Foxtale, Swiss Beauty, Fitpass</strong> + more</div>
+              <div class="ep">Built a <strong>300+ creator network</strong> with structured outreach pipeline from scratch</div>
+              <div class="ep">Managed full funnel: sourcing → briefing → tracking → performance reporting</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card" id="ec2">
+          <div class="exp-head" onclick="toggleExp(2)">
+            <div class="exp-idx">03</div>
+            <div>
+              <div class="exp-co">Tata 1mg</div>
+              <div class="exp-role">Quality Associate</div>
+            </div>
+            <div class="exp-right">
+              <div class="exp-date">May 2024 – Oct 2025</div>
+              <div class="exp-toggle">+</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-inner">
+              <div class="ep"><strong>27% reduction</strong> in process deviations through root cause analysis</div>
+              <div class="ep">SOP overhaul across doctors, tech and customer support teams</div>
+              <div class="ep">Synthesised quality data into structured reports for senior stakeholders</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card" id="ec3">
+          <div class="exp-head" onclick="toggleExp(3)">
+            <div class="exp-idx">04</div>
+            <div>
+              <div class="exp-co">Lavish Brown</div>
+              <div class="exp-role">Founder · Creative Director</div>
+            </div>
+            <div class="exp-right">
+              <div class="exp-date">2023 – 2024</div>
+              <div class="exp-toggle">+</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-inner">
+              <div class="ep">Built D2C chocolate brand <strong>entirely solo</strong> — product development, brand identity, B2B sales</div>
+              <div class="ep">Managed all negotiations and account relationships personally from zero</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BRING -->
+    <div class="panel" id="panel-bring">
+      <div class="sec-label">What I Bring <span>// the real differentiators</span></div>
+      <div class="bring-header">
+        <div class="bh-title">Riya.props { }</div>
+        <div class="bh-sub">5 properties · all required · none optional</div>
+      </div>
+      <div class="bring-rows">
+        <div class="bring-row">
+          <div class="br-icon">✍️</div>
+          <div class="br-content">
+            <div class="br-k">creative_brain</div>
+            <div class="br-v">I write hooks that stop thumbs cold and direct UGC + AIGC that converts. AI isn't a shortcut for me — <em>it's how I think faster, test more, and win harder.</em></div>
+          </div>
+        </div>
+        <div class="bring-row">
+          <div class="br-icon">📊</div>
+          <div class="br-content">
+            <div class="br-k">data_obsession</div>
+            <div class="br-v">I treat every creative like a hypothesis. Read the signal, kill what's flat, scale what's flying. <em>That's exactly why 27 won out of 450.</em></div>
+          </div>
+        </div>
+        <div class="bring-row">
+          <div class="br-icon">⚡</div>
+          <div class="br-content">
+            <div class="br-k">solo_operator</div>
+            <div class="br-v">450 ads. 90 days. <strong>Zero team.</strong> I used AI as a force multiplier — prompting, directing, and iterating at a pace that made one person feel like a full creative department.</div>
+          </div>
+        </div>
+        <div class="bring-row">
+          <div class="br-icon">🧠</div>
+          <div class="br-content">
+            <div class="br-k">psych_edge</div>
+            <div class="br-v">Studied human behaviour. Every hook is <em>intentional persuasion</em> — not guesswork. It shows in the numbers.</div>
+          </div>
+        </div>
+        <div class="bring-row">
+          <div class="br-icon">🤝</div>
+          <div class="br-content">
+            <div class="br-k">cross_functional</div>
+            <div class="br-v">Creators, doctors, tech teams, founders — I've worked with all of them. <em>I adapt, fast. I belong in every room.</em></div>
+          </div>
+        </div>
+      </div>
+      <div class="bring-quote">
+        "The difference between a 1% and <span>6% winner rate</span>?<br>Knowing how to brief AI the way a strategist thinks — not the way a tool user does."
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="panel" id="panel-skills">
+      <div class="sec-label">Toolkit <span>// what I actually use</span></div>
+      <div class="skills-grid">
+        <div>
+          <div class="sk-section">
+            <div class="sk-group-label">Superpowers ↓</div>
+            <div class="sk-row">
+              <span class="sk lit">Hook Writing</span>
+              <span class="sk lit">UGC + AIGC</span>
+              <span class="sk lit">AI Creative Direction</span>
+              <span class="sk lit">Script Writing</span>
+            </div>
+            <div class="sk-note">↑ these four — my unfair advantage</div>
+          </div>
+          <div class="sk-section" style="margin-top:20px;">
+            <div class="sk-group-label">Growth Toolkit</div>
+            <div class="sk-row">
+              <span class="sk filled">Reels · Shorts</span>
+              <span class="sk filled">Creator Marketing</span>
+              <span class="sk filled">AI Prompting</span>
+              <span class="sk">Meta Ads</span>
+              <span class="sk">Campaign Mgmt</span>
+              <span class="sk">Audience Research</span>
+              <span class="sk">Google Sheets</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sk-group-label" style="margin-bottom:14px;">Education</div>
+          <div class="edu-block">
+            <div>
+              <div class="edu-deg">BAM</div>
+              <div class="edu-sub">Psychology · Sociology<br>Philosophy · IGNOU · Punjab</div>
+            </div>
+            <div class="edu-note">Applies it to<br>every brief<br>she writes →</div>
+          </div>
+          <div class="psych-card">
+            <div class="pc-label">The psychology × AI edge</div>
+            <div class="pc-body">Understanding <em>why people click</em> isn't a soft skill — it's how I prompt AI to generate creative that actually converts. Psychology tells me what to say. AI helps me say it at scale.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="ft-left">Riya Manhas · Creative Strategist · Gurugram 2026</div>
+    <button class="ft-cta">Should you hire me? Yes.</button>
+  </footer>
+
+</div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('ring');
+const glow = document.getElementById('glow');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  glow.style.left = mx + 'px';
+  glow.style.top = my + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('button, .exp-head, .stat-cell, .sk, .bring-row').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    cursor.style.opacity = '0.7';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    cursor.style.opacity = '1';
+  });
+});
+
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('gone');
+    startCounters();
+  }, 1500);
+});
+
+// Count-up
+function countUp(id, target, suffix, dur) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let s = 0;
+  const steps = 60;
+  const inc = target / steps;
+  const interval = dur / steps;
+  const t = setInterval(() => {
+    s += inc;
+    if (s >= target) { s = target; clearInterval(t); }
+    el.textContent = Math.round(s) + suffix;
+  }, interval);
+}
+
+function startCounters() {
+  setTimeout(() => countUp('sn1', 450, '+', 1200), 200);
+  setTimeout(() => countUp('sn2', 6, '%', 900), 350);
+  setTimeout(() => countUp('sn3', 27, '', 800), 500);
+  setTimeout(() => countUp('sn4', 300, '+', 1000), 650);
+}
+
+// Tabs
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('show');
+  btn.classList.add('active');
+  // sync nav links
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.textContent.toLowerCase().includes(id.substring(0,3))) b.classList.add('active');
+  });
+}
+
+// Exp accordion
+function toggleExp(idx) {
+  const card = document.getElementById('ec' + idx);
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.exp-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if (e.key === '1') switchTab('exp', document.querySelector('.tab-btn'));
+  if (e.key === '2') switchTab('bring', document.querySelectorAll('.tab-btn')[1]);
+  if (e.key === '3') switchTab('skills', document.querySelectorAll('.tab-btn')[2]);
+});
+</script>
+</body>
+</html>
